@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueStore</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:linear-gradient(135deg,#e0f2fe,#ffffff);
+  color:#0f172a;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  padding:18px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+  z-index:999;
+}
+
+nav h1{
+  font-weight:700;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  font-weight:500;
+  color:#0f172a;
+}
+
+/* HERO SLIDER */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#0ea5e9,#38bdf8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity 1s ease-in-out;
+}
+
+.slide:nth-child(2){
+  background:linear-gradient(135deg,#38bdf8,#7dd3fc);
+}
+
+.slide:nth-child(3){
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+}
+
+.slide h2{
+  font-size:48px;
+  margin-bottom:20px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* SECTION */
+.section{
+  padding:100px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* PRODUCT */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  transform:translateY(50px);
+  opacity:0;
+  transition:0.8s;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.price{
+  font-weight:600;
+  color:#0ea5e9;
+  margin:10px 0;
+}
+
+.btn{
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+  border:none;
+  padding:10px 20px;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* TESTI */
+.testi{
+  background:linear-gradient(135deg,#f0f9ff,#ffffff);
+  padding:80px 20px;
+  border-radius:30px;
+}
+
+.testi-card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom:20px;
+}
+
+/* CART */
+.cart{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#0ea5e9;
+  color:white;
+  padding:20px;
+  border-radius:20px;
+  width:280px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.cart ul{
+  list-style:none;
+  max-height:120px;
+  overflow:auto;
+  margin-bottom:10px;
+}
+
+.cart button{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:white;
+  color:#0ea5e9;
+  font-weight:600;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>BlueStore</h1>
+  <div>
+    <a href="#produk">Produk</a>
+    <a href="#testi">Testimoni</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="slide" id="slide1">
+    <h2>Store Modern & Premium</h2>
+    <p>Desain clean. Animasi smooth. Tampilan beda.</p>
+  </div>
+  <div class="slide hidden" id="slide2">
+    <h2>Belanja Lebih Stylish</h2>
+    <p>Mix biru putih yang elegan.</p>
+  </div>
+  <div class="slide hidden" id="slide3">
+    <h2>Checkout Instan</h2>
+    <p>Langsung ke WhatsApp.</p>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<div class="section" id="produk">
+<h2 style="text-align:center;margin-bottom:40px;">Produk</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>cireng isi</h3>
+<p class="price">Rp 1k/cireng</p>
+<button class="btn" onclick="addToCart('Produk 1',50000)">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Produk 2</h3>
+<p class="price">Rp 75.000</p>
+<button class="btn" onclick="addToCart('Produk 2',75000)">Tambah</button>
+</div>
+
+</div>
+</div>
+
+<!-- TESTIMONI -->
+<div class="section testi" id="testi">
+<h2 style="text-align:center;margin-bottom:30px;">Testimoni</h2>
+<div class="testi-card">"Keren banget tampilannya!" - Rian</div>
+<div class="testi-card">"Modern dan beda." - Sinta</div>
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h3>Keranjang</h3>
+<ul id="cart-list"></ul>
+<p>Total: Rp <span id="total">0</span></p>
+<button onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+/* SLIDER */
+let slides=document.querySelectorAll('.slide');
+let index=0;
+setInterval(()=>{
+  slides[index].classList.add('hidden');
+  index=(index+1)%slides.length;
+  slides[index].classList.remove('hidden');
+},4000);
+
+/* SCROLL ANIMATION */
+let cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(card=>{
+    let top=card.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      card.classList.add('show');
+    }
+  });
+});
+
+/* CART */
+let cart=[];
+let total=0;
+function addToCart(name,price){
+  cart.push({name,price});
+  total+=price;
+  renderCart();
+}
+function renderCart(){
+  let list=document.getElementById('cart-list');
+  list.innerHTML='';
+  cart.forEach(item=>{
+    let li=document.createElement('li');
+    li.textContent=item.name+" - Rp "+item.price.toLocaleString();
+    list.appendChild(li);
+  });
+  document.getElementById('total').textContent=total.toLocaleString();
+}
+function checkout(){
+  let msg="Halo, saya ingin pesan:%0A";
+  cart.forEach(item=>{
+    msg+=`- ${item.name} (Rp ${item.price.toLocaleString()})%0A`;
+  });
+  msg+=`Total: Rp ${total.toLocaleString()}`;
+  window.open("https://wa.me/+6283106354112"+msg);
+}
+</script>
+
+</body>
+</html>
